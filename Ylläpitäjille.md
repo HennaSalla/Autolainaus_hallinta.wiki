@@ -48,3 +48,183 @@ CREATE DATABASE autolainaus
 COMMENT ON DATABASE autolainaus
     IS 'Rasekon auto-osaston ajopäiväkirjasovellus';
 ```
+## Taulujen luominen
+
+Taulujen luominen pitää tehdä käsittemallin mukaisessa järjestyksessä. Seuraavat skriptit noudattavat tätä järjestystä.
+
+### Ryhma-taulu
+
+```sgl
+-- Table: public.ryhma
+
+-- DROP TABLE IF EXISTS public.ryhma;
+
+CREATE TABLE IF NOT EXISTS public.ryhma
+(
+    ryhma character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    vastuuhenkilo character varying(50) COLLATE pg_catalog."default",
+    CONSTRAINT ryhma_pk PRIMARY KEY (ryhma)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.ryhma
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.ryhma FROM autolainaus;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.ryhma TO autolainaus;
+
+GRANT ALL ON TABLE public.ryhma TO postgres;
+
+COMMENT ON TABLE public.ryhma
+    IS 'Opiskelijan luokka';
+
+COMMENT ON COLUMN public.ryhma.ryhma
+    IS 'Ryhmän nimi, esim. auto22B tai henkilökunta';
+
+COMMENT ON COLUMN public.ryhma.vastuuhenkilo
+    IS 'Vastuuopettaja tai lähiesimies';
+```
+
+### Lainaaja-taulu
+
+```sql
+-- Table: public.lainaaja
+
+-- DROP TABLE IF EXISTS public.lainaaja;
+
+CREATE TABLE IF NOT EXISTS public.lainaaja
+(
+    hetu character(11) COLLATE pg_catalog."default" NOT NULL,
+    sahkoposti character varying(30) COLLATE pg_catalog."default",
+    etunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    sukunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    ryhma character varying(50) COLLATE pg_catalog."default" NOT NULL,
+    ajokorttiluokka character varying(6) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT lainaaja_pk PRIMARY KEY (hetu),
+    CONSTRAINT ryhma_lainaaja_fk FOREIGN KEY (ryhma)
+        REFERENCES public.ryhma (ryhma) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.lainaaja
+    OWNER to postgres;
+```
+
+### Ajoneuvotyyppi-taulu
+
+```sql
+-- Table: public.ajoneuvotyyppi
+
+-- DROP TABLE IF EXISTS public.ajoneuvotyyppi;
+
+CREATE TABLE IF NOT EXISTS public.ajoneuvotyyppi
+(
+    tyyppi character varying(30) COLLATE pg_catalog."default" NOT NULL,
+    CONSTRAINT ajoneuvotyyppi_pkey PRIMARY KEY (tyyppi)
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.ajoneuvotyyppi
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.ajoneuvotyyppi FROM autolainaus;
+
+GRANT SELECT ON TABLE public.ajoneuvotyyppi TO autolainaus;
+
+GRANT ALL ON TABLE public.ajoneuvotyyppi TO postgres;
+```
+
+### Auto-taulu
+
+```sql
+-- Table: public.auto
+
+-- DROP TABLE IF EXISTS public.auto;
+
+CREATE TABLE IF NOT EXISTS public.auto
+(
+    rekisterinumero character varying(7) COLLATE pg_catalog."default" NOT NULL,
+    merkki character varying(30) COLLATE pg_catalog."default" NOT NULL,
+    malli character varying(20) COLLATE pg_catalog."default" NOT NULL,
+    vuosimalli character(4) COLLATE pg_catalog."default" NOT NULL,
+    henkilomaara integer,
+    tyyppi character varying COLLATE pg_catalog."default",
+    vastuuhenkilo character varying(30) COLLATE pg_catalog."default",
+    kuva bytea,
+    CONSTRAINT auto_pk PRIMARY KEY (rekisterinumero),
+    CONSTRAINT ajoneuvotyyppi_fk FOREIGN KEY (tyyppi)
+        REFERENCES public.ajoneuvotyyppi (tyyppi) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+        NOT VALID
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.auto
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.auto FROM autolainaus;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.auto TO autolainaus;
+
+GRANT ALL ON TABLE public.auto TO postgres;
+
+COMMENT ON TABLE public.auto
+    IS 'Ajoneuvon perustiedot';
+```
+
+### Lainaus-taulu
+
+```sql
+-- Table: public.lainaus
+
+-- DROP TABLE IF EXISTS public.lainaus;
+
+CREATE TABLE IF NOT EXISTS public.lainaus
+(
+    lainausnumero integer NOT NULL DEFAULT nextval('lainaus_lainausnumero_seq'::regclass),
+    hetu character(11) COLLATE pg_catalog."default" NOT NULL,
+    rekisterinumero character varying(7) COLLATE pg_catalog."default" NOT NULL,
+    palautus timestamp without time zone,
+    lainausaika timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT lainaus_pk PRIMARY KEY (lainausnumero),
+    CONSTRAINT auto_lainaus_fk FOREIGN KEY (rekisterinumero)
+        REFERENCES public.auto (rekisterinumero) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT lainaaja_lainaus_fk FOREIGN KEY (hetu)
+        REFERENCES public.lainaaja (hetu) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+)
+
+TABLESPACE pg_default;
+
+ALTER TABLE IF EXISTS public.lainaus
+    OWNER to postgres;
+
+REVOKE ALL ON TABLE public.lainaus FROM autolainaus;
+
+GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.lainaus TO autolainaus;
+
+GRANT ALL ON TABLE public.lainaus TO postgres;
+
+COMMENT ON TABLE public.lainaus
+    IS 'Lainaustapahtuman tiedot';
+
+COMMENT ON COLUMN public.lainaus.lainausnumero
+    IS 'Lainaustapahtumalle automaattisesti annettava juokseva numero';
+
+COMMENT ON COLUMN public.lainaus.hetu
+    IS 'Kansallinen henkiltunnus';
+
+COMMENT ON COLUMN public.lainaus.palautus
+    IS 'Palautuksen päivä ja kellonaika';
+```
