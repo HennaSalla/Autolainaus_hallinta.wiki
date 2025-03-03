@@ -13,6 +13,9 @@ Sovellus on **Python 3.12** -versiolla kirjoitettu **PySide6**-sovellus. Sovellu
 `settingsDialog.ui` | Asetusdialogin käyttöliittymä QtDesigner-muodossa
 `settings.json` | Tietokantayhteyden asetukset
 `lendingModules` | Hakemistossa on sovelluksen käyttämät Python-moduulit
+`adminPictures.qrc` | Tuo harmaan kameran kuvan auton kuvan tilalle QtDesigner-muodossa
+`adminPictures_rc.py` | Tuo harmaan kameran kuvan auton kuvan tilalle Python-muodossa
+
 
 ## Moduulit
 
