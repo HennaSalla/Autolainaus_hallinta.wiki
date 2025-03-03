@@ -228,3 +228,70 @@ COMMENT ON COLUMN public.lainaus.hetu
 COMMENT ON COLUMN public.lainaus.palautus
     IS 'Palautuksen päivä ja kellonaika';
 ```
+
+## Näkymät
+
+### Ajosa-näkymä
+
+```sql
+
+-- DROP VIEW public.ajosa;
+
+CREATE OR REPLACE VIEW public.ajosa
+ AS
+ SELECT lainaaja.etunimi,
+    lainaaja.sukunimi,
+    lainaaja.ryhma,
+    lainaus.rekisterinumero
+   FROM lainaaja
+     LEFT JOIN lainaus ON lainaaja.hetu = lainaus.hetu
+  WHERE lainaus.palautus IS NULL;
+
+ALTER TABLE public.ajosa
+    OWNER TO postgres;
+
+GRANT SELECT ON TABLE public.ajosa TO autolainaus;
+GRANT ALL ON TABLE public.ajosa TO postgres;
+```
+
+### Vapaana-näkymä
+
+```sql
+-- Haetaan ajosa olevia autojen perustiedot
+-- ajosa-nakymasta ja autot-taulusta
+
+SELECT ajosa.rekisterinumero, merkki ,malli ,henkilomaara
+FROM public.ajosa, public.auto
+WHERE ajosa.rekisterinumero = auto.rekisterinumero;
+```
+
+### Ajopaivakirja-näkymä
+
+```sql
+-- View: public.ajopaivakirja
+
+-- DROP VIEW public.ajopaivakirja;
+
+CREATE OR REPLACE VIEW public.ajopaivakirja
+ AS
+ SELECT lainaus.rekisterinumero,
+    auto.merkki,
+    lainaus.hetu,
+    lainaaja.sukunimi,
+    lainaaja.etunimi,
+    lainaaja.ryhma AS "ryhmä",
+    lainaus.lainausaika AS otto,
+    lainaus.palautus
+   FROM auto
+     JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
+     JOIN lainaaja ON lainaus.hetu = lainaaja.hetu
+  ORDER BY lainaus.lainausaika;
+
+ALTER TABLE public.ajopaivakirja
+    OWNER TO postgres;
+COMMENT ON VIEW public.ajopaivakirja
+    IS 'Ajopäiväkirja kaikista autoista ja ajoista';
+
+GRANT SELECT ON TABLE public.ajopaivakirja TO autolainaus;
+GRANT ALL ON TABLE public.ajopaivakirja TO postgres;
+```
