@@ -257,12 +257,26 @@ GRANT ALL ON TABLE public.ajosa TO postgres;
 ### Vapaana-näkymä
 
 ```sql
--- Haetaan ajosa olevia autojen perustiedot
--- ajosa-nakymasta ja autot-taulusta
+-- View: public.vapaana
 
-SELECT ajosa.rekisterinumero, merkki ,malli ,henkilomaara
-FROM public.ajosa, public.auto
-WHERE ajosa.rekisterinumero = auto.rekisterinumero;
+-- DROP VIEW public.vapaana;
+
+CREATE OR REPLACE VIEW public.vapaana
+ AS
+ SELECT rekisterinumero,
+    merkki,
+    malli,
+    henkilomaara
+   FROM auto
+  WHERE NOT (rekisterinumero::text IN ( SELECT ajosa.rekisterinumero
+           FROM ajosa))
+  ORDER BY rekisterinumero;
+
+ALTER TABLE public.vapaana
+    OWNER TO postgres;
+
+GRANT SELECT ON TABLE public.vapaana TO autolainaus;
+GRANT ALL ON TABLE public.vapaana TO postgres;
 ```
 
 ### Ajopaivakirja-näkymä
