@@ -191,13 +191,13 @@ COMMENT ON COLUMN public.lainaus.palautus
 
 ## Näkymät
 
-### Ajosa-näkymä
+### Ajossa-näkymä
 
 ```sql
 
--- DROP VIEW public.ajosa;
+-- DROP VIEW public.ajossa;
 
-CREATE OR REPLACE VIEW public.ajosa
+CREATE OR REPLACE VIEW public.ajossa
  AS
  SELECT lainaaja.etunimi,
     lainaaja.sukunimi,
@@ -209,8 +209,8 @@ CREATE OR REPLACE VIEW public.ajosa
 ALTER TABLE public.ajosa
     OWNER TO postgres;
 
-GRANT SELECT ON TABLE public.ajosa TO autolainaus;
-GRANT ALL ON TABLE public.ajosa TO postgres;
+GRANT SELECT ON TABLE public.ajossa TO autolainaus;
+GRANT ALL ON TABLE public.ajossa TO postgres;
 ```
 
 ### Vapaana-näkymä
@@ -228,7 +228,7 @@ CREATE OR REPLACE VIEW public.vapaana
     henkilomaara
    FROM auto
   WHERE NOT (rekisterinumero::text IN ( SELECT ajosa.rekisterinumero
-           FROM ajosa))
+           FROM ajossa))
   ORDER BY rekisterinumero;
 
 ALTER TABLE public.vapaana
