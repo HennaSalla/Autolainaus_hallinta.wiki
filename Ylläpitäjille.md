@@ -67,12 +67,33 @@ CREATE TABLE IF NOT EXISTS public.lainaaja
     etunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
     sukunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
     ajokorttiluokka character varying(6) COLLATE pg_catalog."default" NOT NULL,
-    CONSTRAINT lainaaja_pk PRIMARY KEY (hetu),
+    automaatti boolean NOT NULL,
+    CONSTRAINT lainaaja_pk PRIMARY KEY (hetu)
+);
 
 TABLESPACE pg_default;
 
 ALTER TABLE IF EXISTS public.lainaaja
     OWNER to postgres;
+
+REVOKE ALL ON TABLE public.lainaaja FROM autolainaus;
+
+GRANT INSERT, DELETE, UPDATE, SELECT ON TABLE public.lainaaja TO autolainaus;
+
+
+GRANT ALL ON TABLE public.lainaaja TO postgres;
+
+COMMENT ON TABLE public.lainaaja
+    IS 'Lainaajan (opiskelija tai ope) perustiedot';
+
+COMMENT ON COLUMN public.lainaaja.hetu
+    IS 'Kansallinen henkilötunnus';
+
+COMMENT ON COLUMN public.lainaaja.sahkoposti
+    IS 'Rasekon sähköpostiosoite';
+
+COMMENT ON COLUMN public.lainaaja.ajokorttiluokka
+    IS 'Esim. AB tai ABCE';
 ```
 
 ### Ajoneuvotyyppi-taulu
