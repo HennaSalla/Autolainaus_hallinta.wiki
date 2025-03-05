@@ -52,40 +52,6 @@ COMMENT ON DATABASE autolainaus
 
 Taulujen luominen pitää tehdä käsittemallin mukaisessa järjestyksessä. Seuraavat skriptit noudattavat tätä järjestystä.
 
-### Ryhma-taulu
-
-```sgl
--- Table: public.ryhma
-
--- DROP TABLE IF EXISTS public.ryhma;
-
-CREATE TABLE IF NOT EXISTS public.ryhma
-(
-    ryhma character varying(50) COLLATE pg_catalog."default" NOT NULL,
-    vastuuhenkilo character varying(50) COLLATE pg_catalog."default",
-    CONSTRAINT ryhma_pk PRIMARY KEY (ryhma)
-)
-
-TABLESPACE pg_default;
-
-ALTER TABLE IF EXISTS public.ryhma
-    OWNER to postgres;
-
-REVOKE ALL ON TABLE public.ryhma FROM autolainaus;
-
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.ryhma TO autolainaus;
-
-GRANT ALL ON TABLE public.ryhma TO postgres;
-
-COMMENT ON TABLE public.ryhma
-    IS 'Opiskelijan luokka';
-
-COMMENT ON COLUMN public.ryhma.ryhma
-    IS 'Ryhmän nimi, esim. auto22B tai henkilökunta';
-
-COMMENT ON COLUMN public.ryhma.vastuuhenkilo
-    IS 'Vastuuopettaja tai lähiesimies';
-```
 
 ### Lainaaja-taulu
 
@@ -100,14 +66,8 @@ CREATE TABLE IF NOT EXISTS public.lainaaja
     sahkoposti character varying(30) COLLATE pg_catalog."default",
     etunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
     sukunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
-    ryhma character varying(50) COLLATE pg_catalog."default" NOT NULL,
     ajokorttiluokka character varying(6) COLLATE pg_catalog."default" NOT NULL,
     CONSTRAINT lainaaja_pk PRIMARY KEY (hetu),
-    CONSTRAINT ryhma_lainaaja_fk FOREIGN KEY (ryhma)
-        REFERENCES public.ryhma (ryhma) MATCH SIMPLE
-        ON UPDATE NO ACTION
-        ON DELETE NO ACTION
-)
 
 TABLESPACE pg_default;
 
@@ -241,7 +201,6 @@ CREATE OR REPLACE VIEW public.ajosa
  AS
  SELECT lainaaja.etunimi,
     lainaaja.sukunimi,
-    lainaaja.ryhma,
     lainaus.rekisterinumero
    FROM lainaaja
      LEFT JOIN lainaus ON lainaaja.hetu = lainaus.hetu
@@ -293,7 +252,6 @@ CREATE OR REPLACE VIEW public.ajopaivakirja
     lainaus.hetu,
     lainaaja.sukunimi,
     lainaaja.etunimi,
-    lainaaja.ryhma AS "ryhmä",
     lainaus.lainausaika AS otto,
     lainaus.palautus
    FROM auto
