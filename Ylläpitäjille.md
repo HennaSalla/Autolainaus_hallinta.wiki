@@ -216,6 +216,7 @@ COMMENT ON COLUMN public.lainaus.palautus
 
 ```sql
 
+
 -- DROP VIEW public.ajossa;
 
 CREATE OR REPLACE VIEW public.ajossa
@@ -227,7 +228,7 @@ CREATE OR REPLACE VIEW public.ajossa
      LEFT JOIN lainaus ON lainaaja.hetu = lainaus.hetu
   WHERE lainaus.palautus IS NULL;
 
-ALTER TABLE public.ajosa
+ALTER TABLE public.ajossa
     OWNER TO postgres;
 
 GRANT SELECT ON TABLE public.ajossa TO autolainaus;
