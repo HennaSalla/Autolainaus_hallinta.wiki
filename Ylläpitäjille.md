@@ -215,17 +215,17 @@ COMMENT ON COLUMN public.lainaus.palautus
 ### Ajossa-näkymä
 
 ```sql
-
+-- DROP VIEW public.ajossa;
+-- View: public.ajossa
 
 -- DROP VIEW public.ajossa;
 
 CREATE OR REPLACE VIEW public.ajossa
  AS
- SELECT lainaaja.etunimi,
-    lainaaja.sukunimi,
-    lainaus.rekisterinumero
+ SELECT lainaus.rekisterinumero,
+    (lainaaja.etunimi::text || ' '::text) || lainaaja.sukunimi::text AS kuljettaja
    FROM lainaaja
-     LEFT JOIN lainaus ON lainaaja.hetu = lainaus.hetu
+     JOIN lainaus ON lainaaja.hetu = lainaus.hetu
   WHERE lainaus.palautus IS NULL;
 
 ALTER TABLE public.ajossa
@@ -305,7 +305,7 @@ CREATE OR REPLACE VIEW public.autoittain
     lainaaja.hetu,
     lainaaja.sukunimi,
     lainaaja.etunimi,
-    lainaus.lainausaika,
+    lainaus.lainausaika AS otto,
     lainaus.palautus
    FROM auto
      JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
@@ -314,6 +314,8 @@ CREATE OR REPLACE VIEW public.autoittain
 
 ALTER TABLE public.autoittain
     OWNER TO postgres;
+COMMENT ON VIEW public.autoittain
+    IS 'Ajopäiväkirja autokohtaisesti käänteisessä aikajärjestyksessä eli uusimmat lainaukset ensin.';
 
 GRANT SELECT ON TABLE public.autoittain TO autolainaus;
 GRANT ALL ON TABLE public.autoittain TO postgres;
