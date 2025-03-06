@@ -249,7 +249,7 @@ CREATE OR REPLACE VIEW public.vapaana
     malli,
     henkilomaara
    FROM auto
-  WHERE NOT (rekisterinumero::text IN ( SELECT ajosa.rekisterinumero
+  WHERE NOT (rekisterinumero::text IN ( SELECT ajossa.rekisterinumero
            FROM ajossa))
   ORDER BY rekisterinumero;
 
