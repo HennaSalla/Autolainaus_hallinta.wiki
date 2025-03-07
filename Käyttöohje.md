@@ -21,7 +21,7 @@ Kysy käytettävä salasana tietokantapalvelimen pääkäyttäjältä. Salasana 
 
 ## Käyttäjien lisääminen
 
-Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kenttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallenettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti.
+Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kenttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallenettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti. Sivun alareunassa olevasta tulukosta näkee jo rekisteröidyt lainaajat.
 
 ![image](https://github.com/user-attachments/assets/5ab6f513-26c9-4eec-8202-2b24d8c0d75d)
 
@@ -33,7 +33,11 @@ _Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokanassa. Virhei
 
 ## Autojen lisääminen
 
+Autosta syötetään rekisterinumero, merkki- ja mallitiedot sekä kuinka monta autoon mahtuu kuskimukaan luettuna. Automaatti viahteistolla varatuissa autoissa rastitetaan ko. vaihtoehto. Lisä tietona laitetaan myös autonvastuuhenkilön nimi jonka ei tarvitseolla tietokannasta, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevasta taulukosta näkyy jo tallenettujen autojen tiedot.
+
 ![image](https://github.com/user-attachments/assets/b8c6bef6-107a-4b4f-896a-c0fe61aa9d5e)
+
+_Ajoneuvon perustiedot (1), kuvan lisäyspainike (2) ja tallennapainike(3)_
 
 ### Auton kuva
 
