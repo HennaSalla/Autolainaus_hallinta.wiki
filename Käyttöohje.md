@@ -41,6 +41,8 @@ _Ajoneuvon perustiedot (1), kuvan lisäyspainike (2) ja tallennapainike(3)_
 
 ### Auton kuva
 
+Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvvon talentamista. Soveluksessa voidana käyttää `jpg` ja `png`-kuvia. Oletuksena sovellus etsii kuvat käyttäjän `Kuvat`-kansiosta.
+
 ![image](https://github.com/user-attachments/assets/fb9d97a4-56e5-4a36-b077-e36d3b04617a)
 
 ## Raportit
