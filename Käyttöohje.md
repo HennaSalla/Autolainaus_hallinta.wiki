@@ -55,7 +55,13 @@ _Reporttityypin valinta (1) mahdollistaa valinnan aikajärjestykseen lajitelluis
 
 ## Käyttäjien ja autojen poistaminen
 
+Käyttäjän voi poistaa vain silloin jos hänellä ei ole lainauksia listoilla. Eikä myöskään ajossa olevaa autoa voi poistaa.Tästä syystä käyttäjien ja ajoneuvojen poistaminen tehdään vasta ajopäiväkirjojen arkistoinnin jälkeen. Arkistointi tehdään tietokannan hallintajärjestelmän kautta ja siitä vastaa tietokannan pääkäyttäjä.
+
 ![image](https://github.com/user-attachments/assets/00e409c3-88c9-41fc-b387-cd895df44e34)
 
+_Käyttäjän poistaminen on yksinkertaista. Ensimmäisenä pitää valita listalta haluamasi henkilö ja napsauttamalla jotian solua riviltä jossa on käyttäjän tiedot (1) jonka lisäksi sivun alalaitaan tulee myös teksti joka kertoo kyseisen henkilön henkilötunnuksen. Kuin tämä on tehty aktivoituu `Poista`-painike (2) jota napsauttamalla käyttäjä poistuu tietokannasta._
+
 ![image](https://github.com/user-attachments/assets/b60f405f-a2f9-4a48-9185-8eee7c7e1c26)
+
+_Ajoneuvon positaminen on yksinkertaista. Ensimäisenä pitää valita listasta haluamasi kulkuneuvo ja napsauttamalla jotian solua kyseiseltä riviltä jossa on ajenuvontiedot (1) ja tämän jälkeen sivun alareunaan tulee viellä kyseisen auton rekisterinumero. Kuin tämä on tehty aktivoituu `Poista`-painike (2) jota napasuttamalla auto poistuu tietokannasta._
 
