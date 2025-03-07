@@ -47,7 +47,11 @@ Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvvon talentam
 
 ## Raportit
 
+Raportti välilehdeltä pystytään tarkistamaan kaikkien rekisteröityjen autojen ajo tiedot sivun alanurkassa olevasta tulukosta jossa nähdään auton rekisterinumero, auton merkki, lainaajan henkilötunnus sekä etu- ja sukunimi ja päivämäärä koska auto on otettu ja palautettu. Raporttisivu näyttää seuraavalta:
+
 ![image](https://github.com/user-attachments/assets/5474f2dc-6169-4405-8637-cab8a0691351)
+
+_Reporttityypin valinta (1) mahdollistaa valinnan aikajärjestykseen lajitelluista ajotiedoista (`ajopaivakirja`) tai autoittain lajitellusta ajopäiväkirjasta (`autoittain`). Raportteja voi tarkistella tietystä päivämäärästä alkaen (2) haluttuun päivämäärään saakka (3). Oletuksena rajaus on vuoden alusta kuluvaan päivään. Tarvittaessa tulokset voidaan rajata tietyn henkilön henkilötunnuksen perusteella (4). Tai tietyn auton rekisterinumeron perusteella (5). Sekä henkilö- että autorajoitusta voidaan käyttää saman aikaisesti. Yhdessä aikarajausten kanssa voidaan selvittää esim. tietyn auton käyttöä haluttuna päivänä. Kuin halutut tiedot on syötetty paina `hae`-painiketta (6).
 
 ## Käyttäjien ja autojen poistaminen
 
