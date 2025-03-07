@@ -47,11 +47,11 @@ Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvvon talentam
 
 ## Raportit
 
-![image](https://github.com/user-attachments/assets/d65911d0-b61f-42ed-891a-3c3ca5088386)
+![image](https://github.com/user-attachments/assets/5474f2dc-6169-4405-8637-cab8a0691351)
 
 ## Käyttäjien ja autojen poistaminen
 
-![image](https://github.com/user-attachments/assets/f15c14e8-dbeb-4080-be90-96579722a1ec)
+![image](https://github.com/user-attachments/assets/00e409c3-88c9-41fc-b387-cd895df44e34)
 
 ![image](https://github.com/user-attachments/assets/b60f405f-a2f9-4a48-9185-8eee7c7e1c26)
 
