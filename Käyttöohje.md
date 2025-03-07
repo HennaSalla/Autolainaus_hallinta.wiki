@@ -6,4 +6,18 @@
 
 ![image](https://github.com/user-attachments/assets/9d8804b7-6a9d-4228-a38f-524233176852)
 
+## Käyttäjien lisääminen
+
+![image](https://github.com/user-attachments/assets/272e80ac-2e43-45b5-8c8a-0ecbae63377d)
+
+## Autojen lisääminen
+
+![image](https://github.com/user-attachments/assets/0ac41a26-d216-4624-8fd5-22b858c01e63)
+
+## Raportit
+
+![image](https://github.com/user-attachments/assets/d65911d0-b61f-42ed-891a-3c3ca5088386)
+
+## Käyttäjien ja autojen poistaminen
+
 
