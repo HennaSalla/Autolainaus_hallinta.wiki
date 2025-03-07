@@ -21,6 +21,12 @@ Kysy käytettävä salasana tietokantapalvelimen pääkäyttäjältä. Salasana 
 
 ## Käyttäjien lisääminen
 
+Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kenttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallenettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti. Jos henkilön tiedot ovat jo olemassa, ohjelma antaa virheilmoituksen.
+
+![image](https://github.com/user-attachments/assets/1e9a5089-2987-4c9d-9c6b-95f68806c8dc)
+
+_Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokanassa. Virheilmoitus kuitataan painamalla `OK`- painiketta (1). Jos haluaa teknisen selityksen virheen syystä, se saadaan painikkeella (2), jonka nimi on `Show Details...` sen saa piiloon painamalla painiketta `Hide Deatails (2)_
+
 ![image](https://github.com/user-attachments/assets/272e80ac-2e43-45b5-8c8a-0ecbae63377d)
 
 ## Autojen lisääminen
