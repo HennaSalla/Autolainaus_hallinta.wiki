@@ -16,6 +16,8 @@
 
 ### Auton kuva
 
+![image](https://github.com/user-attachments/assets/fb9d97a4-56e5-4a36-b077-e36d3b04617a)
+
 ## Raportit
 
 ![image](https://github.com/user-attachments/assets/d65911d0-b61f-42ed-891a-3c3ca5088386)
