@@ -49,7 +49,7 @@ COMMENT ON DATABASE autolainaus
     IS 'Rasekon auto-osaston ajopäiväkirjasovellus';
 ```
 
->:💡 PGAdmin 4 saattaa ilmoittaa että tietokantaa ei voi luoda transaktion (tapahtuman sisällä). Poista koodista kommentit ja kommentin lisäys. Kommentin voi sen jälkeen lisätä suorittamalla komennon `COMMENT ON DATABASE autolainaus IS 'Rasekon auto-osaston ajopäiväkirjasovellus';` tietokannan luomisen jälkeen.
+>💡 PGAdmin 4 saattaa ilmoittaa että tietokantaa ei voi luoda transaktion (tapahtuman sisällä). Poista koodista kommentit ja kommentin lisäys. Kommentin voi sen jälkeen lisätä suorittamalla komennon `COMMENT ON DATABASE autolainaus IS 'Rasekon auto-osaston ajopäiväkirjasovellus';` tietokannan luomisen jälkeen.
 
 ## Taulujen luominen
 
