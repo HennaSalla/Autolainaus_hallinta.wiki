@@ -240,7 +240,8 @@ ALTER TABLE public.ajossa
     OWNER TO postgres;
 
 GRANT SELECT ON VIEW public.ajossa TO autolainaus;
-GRANT ALL ON VIEW public.ajossa TO postgres;```
+GRANT ALL ON VIEW public.ajossa TO postgres;
+```
 
 ### Vapaana-näkymä
 
