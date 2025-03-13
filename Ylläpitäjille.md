@@ -8,6 +8,8 @@ Sovelluksessa tietokantapalvelimen asetukset märitellään seuraavasti:
 
 ![image](https://github.com/user-attachments/assets/30f8fb85-5307-4c5b-b2d4-c0761fbf40b5)
 
+> :warning: Jos samassa koneessa on useita postgreSQL-instansseja, tarkista portti numero. Oletusporttinumero **5432** on käytössä ensimäisenä asennetussa instansissa ja seuraavissa instanseissa numeroa kasvatetaan 1:llä. Jos hallintasovellus avaa asetusikkunan automaattisesti uudelleen, jokin asetuksissa on väärin tai tietokanassa on objekteja, joihin ei ole annettu riitäviä käyttöoikeuksia.
+
 
 ## Käyttäjätunnukset
 
