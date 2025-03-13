@@ -4,6 +4,11 @@ Tietokanta asennetaan samaan koneeseen hallintaohjelman kanssa tai tarvittaessa 
 
 Jos palvelin asennetaan Linux-alustalle, tarvitaan jakelukohtainen asennus. Esim. **Debian 12**-ohje löytyy osoiteesta: https://docs.vultr.com/how-to-install-postgresql-on-debian-12
 
+Sovelluksessa tietokantapalvelimen asetukset märitellään seuraavasti:
+
+![image](https://github.com/user-attachments/assets/30f8fb85-5307-4c5b-b2d4-c0761fbf40b5)
+
+
 ## Käyttäjätunnukset
 
 Sovelluksen käyttämistä varten palvelimelle luodaan käyttäjätunnus `autolainaus`. Sen asetukset ovat seuraavat:
