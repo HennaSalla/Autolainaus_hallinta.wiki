@@ -39,3 +39,54 @@ Kun virtuaali ympäristö on luotu ja otettu käyttöön, asennetaan tarvittavat
 # Sovelluksen muuttaminen ajettavaksi tiedostoksi
 
 Sovellusta voidaan käyttää lähdekoodista Python-tulkin avulla. Jakelua varten se kannattaa kuitenkin muuttaa ajettavaksi tiedostoksi. Muunnos tehdään **PyInstaller**-ohjelmalla. Ohjelma asennetaan komenolla `pip install -U pyinstaller`. Qt-sovelluksen pääohjelma esikäänetään, jolloin tehdään tarvittavat hakemistot ja konfiguraatiotiedosto tulevia käänöksiä varten. `administrative.py` käänetään komenolla `pyinstaller administrative.py`.
+
+Esikäänös luo kansiot `dist` ja `build`, johon sovellus käänetään. Myöhempiä käänöksiä varten luodaan `.spec`-tiedosto. Seuraavassa esimerkissä on `administrative.spec`-tiedoston sisältö:
+
+```spec
+# -*- mode: python ; coding: utf-8 -*-
+
+
+a = Analysis(
+    ['administrative.py'],
+    pathex=[],
+    binaries=[],
+    datas=[],
+    hiddenimports=[],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+    optimize=0,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='administrative',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='administrative',
+)
+```
+
+Konfiguraatiotiedostossa oleva `datas`-listaan lisätään tarvittavat lisätiedostot, kuten asetustiedostot jne. Tiedostosta saadaan myös poistettua Python-konsoli lopullisesta versiosta.
