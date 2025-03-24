@@ -101,6 +101,6 @@ Sovellus ei kuitenkaan aina osaa hakea tiedostoja `_interinal`-kansiosta. Autola
 
 # Asennusohjelman rakentaminen
 
-Sovelluksen asentaminen tapahtuu **NSIS**-ohjelman avulla. Repositoriossa on `template.nsi`-skripti, joka sisältää tarvittavat tiedot varsinaisen asennus skriptien rakentamiseen. Varsinaisen asennus skriptin nimi on `administrative.nsi`. Asiakasohjelman repositoriossa (https://github.com/HennaSalla/Autolainaus_Asiakas) on vastaava asennus skripti.
+Sovelluksen asentaminen tapahtuu **NSIS**-ohjelman avulla. Repositoriossa on `template.nsi`-skripti, joka sisältää tarvittavat tiedot varsinaisen asennus skriptien rakentamiseen. Varsinaisen asennus skriptin nimi on `administrative.nsi`.
 
 Asennuus skripti käänetään asennusohjelmaksi joko **NSIS**-ohjelmassa valitsemalla **Compile NSI scripts**. Sovellukselle voi myös tehdä yksinketaisen asennuspaketin kopioimalla repositorion `dist\administrative`-hakemiston sisällön ja tekemällä siitä **zip**-pakatun tiedoston ja käytämällä NSIS-ohjelman toimintoa `installer based on .ZIP file`.
