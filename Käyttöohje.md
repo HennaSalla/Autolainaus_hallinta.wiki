@@ -1,6 +1,6 @@
 # Autolainaussovelluksen hallintakäyttöliittymä
 
-Hallintakäyttöliitymästä syötetään autoa lainaavien opiskelijoiden ja henkilökunnan tiedot sekä autojen tiedot. Ne tallentuvat tietokantaan, josta saadaan lainauskäyttöliittymän kautta syötetyt ajopäiväkirjatiedot.
+Hallintakäyttöliitymästä syötetään autoa lainaavien opiskelijoiden ja henkilökunnan tiedot sekä myös autojen tiedot. Ne tallentuvat tietokantaan, josta saadaan lainauskäyttöliittymän kautta syötetyt ajopäiväkirjatiedot.
 
 ## Sovelluksen käyttöönotto
 
@@ -21,7 +21,7 @@ Kysy käytettävä salasana tietokantapalvelimen pääkäyttäjältä. Salasana 
 
 ## Käyttäjien lisääminen
 
-Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kenttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallenettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti. Sivun alareunassa olevasta tulukosta näkee jo rekisteröidyt lainaajat.
+Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kenttiin ja paina `Tallenna`-painiketta. Jos käyttäjä omistaa ajokoritn jolla saa ajaa vain auttomaattivaihteisella autolla napsauta rasti `Vain automaattiviahteet` ruutuun. Taulukossa näkyvät aiemmin tallenettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti. Sivun alareunassa olevasta tulukosta näkee jo rekisteröidyt lainaajat.
 
 ![image](https://github.com/user-attachments/assets/5ab6f513-26c9-4eec-8202-2b24d8c0d75d)
 
@@ -33,7 +33,7 @@ _Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokanassa. Virhei
 
 ## Autojen lisääminen
 
-Autosta syötetään rekisterinumero, merkki- ja mallitiedot sekä kuinka monta autoon mahtuu kuskimukaan luettuna. Automaatti viahteistolla varatuissa autoissa rastitetaan ko. vaihtoehto. Lisä tietona laitetaan myös autonvastuuhenkilön nimi jonka ei tarvitse olla tietokannassa, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevasta taulukosta näkyy jo tallenettujen autojen tiedot.
+Autosta syötetään rekisterinumero, merkki- ja mallitiedot sekä kuinka monta autoon mahtuu kuski mukaan luettuna. Automaatti vaihteistolla varatuissa autoissa rastitetaan `Automaattiviahteinen` vaihtoehto. Lisä tietona laitetaan myös autonvastuuhenkilön nimi jonka ei tarvitse olla tietokannassa, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevasta taulukosta näkyy jo tallenettujen autojen tiedot.
 
 ![image](https://github.com/user-attachments/assets/b8c6bef6-107a-4b4f-896a-c0fe61aa9d5e)
 
@@ -41,9 +41,13 @@ _Ajoneuvon perustiedot (1), kuvan lisäyspainike (2) ja tallennapainike(3)_
 
 ### Auton kuva
 
-Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvon tallentamista. Soveluksessa voidaan käyttää `jpg` ja `png`-kuvia. Oletuksena sovellus etsii kuvat käyttäjän `Kuvat`-kansiosta.
+Auton kuva liitetään auton lisäämisen yhteydessä ennen ajoneuvon tallentamista. Soveluksessa voidaan käyttää `jpg` ja `png`-kuvia. Oletuksena sovellus etsii kuvat käyttäjän `Kuvat`-kansiosta.
 
 ![image](https://github.com/user-attachments/assets/fb9d97a4-56e5-4a36-b077-e36d3b04617a)
+
+![image](https://i.imgur.com/1Ro6kmM.png)
+
+_Vihreää nappia kamerakuvalla varustettuna painamalla saa auki käyttäjän `Kuvat`-kansion._
 
 ## Raportit
 
