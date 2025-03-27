@@ -1,6 +1,6 @@
 # Autolainaussovelluksen hallintakäyttöliittymä
 
-Hallintakäyttöliitymästä syötetään autoa lainaavien opiskelijoiden ja hrnkilökunnan tiedot sekä autojen tiedot. Ne tallentuvat tietokantaan, josta saadaan lainauskäyttöliittymän kautta syötetyt ajopäiväkirjatiedot.
+Hallintakäyttöliitymästä syötetään autoa lainaavien opiskelijoiden ja henkilökunnan tiedot sekä autojen tiedot. Ne tallentuvat tietokantaan, josta saadaan lainauskäyttöliittymän kautta syötetyt ajopäiväkirjatiedot.
 
 ## Sovelluksen käyttöönotto
 
@@ -33,7 +33,7 @@ _Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokanassa. Virhei
 
 ## Autojen lisääminen
 
-Autosta syötetään rekisterinumero, merkki- ja mallitiedot sekä kuinka monta autoon mahtuu kuskimukaan luettuna. Automaatti viahteistolla varatuissa autoissa rastitetaan ko. vaihtoehto. Lisä tietona laitetaan myös autonvastuuhenkilön nimi jonka ei tarvitseolla tietokannasta, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevasta taulukosta näkyy jo tallenettujen autojen tiedot.
+Autosta syötetään rekisterinumero, merkki- ja mallitiedot sekä kuinka monta autoon mahtuu kuskimukaan luettuna. Automaatti viahteistolla varatuissa autoissa rastitetaan ko. vaihtoehto. Lisä tietona laitetaan myös autonvastuuhenkilön nimi jonka ei tarvitse olla tietokannassa, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevasta taulukosta näkyy jo tallenettujen autojen tiedot.
 
 ![image](https://github.com/user-attachments/assets/b8c6bef6-107a-4b4f-896a-c0fe61aa9d5e)
 
@@ -41,7 +41,7 @@ _Ajoneuvon perustiedot (1), kuvan lisäyspainike (2) ja tallennapainike(3)_
 
 ### Auton kuva
 
-Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvvon talentamista. Soveluksessa voidana käyttää `jpg` ja `png`-kuvia. Oletuksena sovellus etsii kuvat käyttäjän `Kuvat`-kansiosta.
+Auton kuva lisätään auton tallentamisen yhteydessä ennen ajoneuvon tallentamista. Soveluksessa voidaan käyttää `jpg` ja `png`-kuvia. Oletuksena sovellus etsii kuvat käyttäjän `Kuvat`-kansiosta.
 
 ![image](https://github.com/user-attachments/assets/fb9d97a4-56e5-4a36-b077-e36d3b04617a)
 
