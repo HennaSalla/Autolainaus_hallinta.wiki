@@ -1,2 +1,2 @@
-# Autolainaussovelluksen hallintakäyttöliittymä
+# Autolainaussovelluksen hallintakäyttöliittymän ohjeet
 
