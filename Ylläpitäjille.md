@@ -63,6 +63,10 @@ COMMENT ON DATABASE autolainaus
 Taulujen luominen pitää tehdä käsittemallin mukaisessa järjestyksessä. Seuraavat skriptit noudattavat tätä järjestystä.
 
 
+Sovelluksen käsitemalli on seuraavassa kuvassa:
+
+![](https://i.imgur.com/6rpBsIO.png)
+
 ### Lainaaja-taulu
 
 ```sql
