@@ -76,16 +76,14 @@ Sovelluksen käsitemalli on seuraavassa kuvassa:
 
 CREATE TABLE IF NOT EXISTS public.lainaaja
 (
-    hetu character(11) COLLATE pg_catalog."default" NOT NULL,
-    etunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
-    sukunimi character varying(50) COLLATE pg_catalog."default" NOT NULL,
-    ajokorttiluokka character varying(6) COLLATE pg_catalog."default" NOT NULL,
+    hetu character(11) PRIMARY KEY NOT NULL,
+    etunimi character varying(50) NOT NULL,
+    sukunimi character varying(50) NOT NULL,
+    ajokorttiluokka character varying(6) NOT NULL,
     automaatti boolean NOT NULL,
-    sahkoposti character varying(30) COLLATE pg_catalog."default",
-    CONSTRAINT lainaaja_pk PRIMARY KEY (hetu)
-);
+    sahkoposti character varying(30)
+    );
 
-TABLESPACE pg_default;
 
 ALTER TABLE IF EXISTS public.lainaaja
     OWNER to postgres;
@@ -119,11 +117,8 @@ COMMENT ON COLUMN public.lainaaja.ajokorttiluokka
 
 CREATE TABLE IF NOT EXISTS public.ajoneuvotyyppi
 (
-    tyyppi character varying(30) COLLATE pg_catalog."default" NOT NULL,
-    CONSTRAINT ajoneuvotyyppi_pkey PRIMARY KEY (tyyppi)
-)
-
-TABLESPACE pg_default;
+    tyyppi character varying(30) PRIMARY KEY NOT NULL
+);
 
 ALTER TABLE IF EXISTS public.ajoneuvotyyppi
     OWNER to postgres;
@@ -144,30 +139,30 @@ GRANT ALL ON TABLE public.ajoneuvotyyppi TO postgres;
 
 CREATE TABLE IF NOT EXISTS public.auto
 (
-    rekisterinumero character varying(7) COLLATE pg_catalog."default" NOT NULL,
-    merkki character varying(30) COLLATE pg_catalog."default" NOT NULL,
-    malli character varying(20) COLLATE pg_catalog."default" NOT NULL,
-    vuosimalli character(4) COLLATE pg_catalog."default" NOT NULL,
+    rekisterinumero character varying(7) PRIMARY KEY NOT NULL,
+    kaytettavissa boolean NOT NULL DEFAULT true,
+    merkki character varying(30) NOT NULL,
+    malli character varying(20) NOT NULL,
+    vuosimalli character(4) NOT NULL,
     henkilomaara integer,
-    tyyppi character varying COLLATE pg_catalog."default",
-    vastuuhenkilo character varying(30) COLLATE pg_catalog."default",
+    tyyppi character varying,
+    automaatti boolean NOT NULL,
+    vastuuhenkilo character varying(30),
     kuva bytea,
-    CONSTRAINT auto_pk PRIMARY KEY (rekisterinumero),
     CONSTRAINT ajoneuvotyyppi_fk FOREIGN KEY (tyyppi)
         REFERENCES public.ajoneuvotyyppi (tyyppi) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
-        NOT VALID
-)
+);
 
-TABLESPACE pg_default;
+
 
 ALTER TABLE IF EXISTS public.auto
     OWNER to postgres;
 
 REVOKE ALL ON TABLE public.auto FROM autolainaus;
 
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.auto TO autolainaus;
+GRANT INSERT, DELETE, UPDATE, SELECT ON TABLE public.auto TO autolainaus;
 
 GRANT ALL ON TABLE public.auto TO postgres;
 
@@ -184,12 +179,11 @@ COMMENT ON TABLE public.auto
 
 CREATE TABLE IF NOT EXISTS public.lainaus
 (
-    lainausnumero integer NOT NULL DEFAULT nextval('lainaus_lainausnumero_seq'::regclass),
-    hetu character(11) COLLATE pg_catalog."default" NOT NULL,
-    rekisterinumero character varying(7) COLLATE pg_catalog."default" NOT NULL,
+    lainausnumero serial PRIMARY KEY NOT NULL,
+    hetu character(11) NOT NULL,
+    rekisterinumero character varying(7) NOT NULL,
     palautus timestamp without time zone,
-    lainausaika timestamp with time zone DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT lainaus_pk PRIMARY KEY (lainausnumero),
+    lainausaika timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT auto_lainaus_fk FOREIGN KEY (rekisterinumero)
         REFERENCES public.auto (rekisterinumero) MATCH SIMPLE
         ON UPDATE NO ACTION
@@ -198,16 +192,14 @@ CREATE TABLE IF NOT EXISTS public.lainaus
         REFERENCES public.lainaaja (hetu) MATCH SIMPLE
         ON UPDATE NO ACTION
         ON DELETE NO ACTION
-)
-
-TABLESPACE pg_default;
+);
 
 ALTER TABLE IF EXISTS public.lainaus
     OWNER to postgres;
 
 REVOKE ALL ON TABLE public.lainaus FROM autolainaus;
 
-GRANT DELETE, INSERT, SELECT, UPDATE ON TABLE public.lainaus TO autolainaus;
+GRANT INSERT, DELETE, UPDATE, SELECT ON TABLE public.lainaus TO autolainaus;
 
 GRANT ALL ON TABLE public.lainaus TO postgres;
 
@@ -218,10 +210,14 @@ COMMENT ON COLUMN public.lainaus.lainausnumero
     IS 'Lainaustapahtumalle automaattisesti annettava juokseva numero';
 
 COMMENT ON COLUMN public.lainaus.hetu
-    IS 'Kansallinen henkiltunnus';
+    IS 'Kansallinen henkilötunnus';
 
 COMMENT ON COLUMN public.lainaus.palautus
     IS 'Palautuksen päivä ja kellonaika';
+
+-- Rights to use and update lainausnumero serial and the sequence
+GRANT ALL ON SEQUENCE public.lainaus_lainausnumero_seq TO postgres;
+GRANT ALL ON SEQUENCE public.lainaus_lainausnumero_seq TO autolainaus;
 ```
 
 ## Näkymät
@@ -229,14 +225,9 @@ COMMENT ON COLUMN public.lainaus.palautus
 ### Ajossa-näkymä
 
 ```sql
--- DROP VIEW public.ajossa;
--- View: public.ajossa
-
--- DROP VIEW public.ajossa;
-
 CREATE OR REPLACE VIEW public.ajossa
  AS
- SELECT lainaus.rekisterinumero,
+   SELECT lainaus.rekisterinumero,
  	merkki,
 	malli,
 	auto.automaatti,
@@ -245,13 +236,13 @@ CREATE OR REPLACE VIEW public.ajossa
    FROM lainaaja
      INNER JOIN lainaus ON lainaaja.hetu = lainaus.hetu
      INNER JOIN auto ON lainaus.rekisterinumero = auto.rekisterinumero
-   WHERE lainaus.palautus IS NULL;
+   WHERE lainaus.palautus IS NULL AND auto.kaytettavissa = TRUE;
 
 ALTER TABLE public.ajossa
     OWNER TO postgres;
 
-GRANT SELECT ON VIEW public.ajossa TO autolainaus;
-GRANT ALL ON VIEW public.ajossa TO postgres;
+GRANT SELECT ON TABLE public.ajossa TO autolainaus;
+GRANT ALL ON TABLE public.ajossa TO postgres;
 ```
 
 ### Vapaana-näkymä
@@ -261,16 +252,17 @@ GRANT ALL ON VIEW public.ajossa TO postgres;
 
 -- DROP VIEW public.vapaana;
 
-CREATE OR REPLACE VIEW public.vapaana
- AS
- SELECT rekisterinumero,
+CREATE VIEW public.vapaana
+AS
+   SELECT rekisterinumero,
     merkki,
     malli,
+    automaatti,
     henkilomaara
    FROM auto
-  WHERE NOT (rekisterinumero::text IN ( SELECT ajossa.rekisterinumero
+   WHERE auto.kaytettavissa = TRUE AND NOT (rekisterinumero::text IN ( SELECT ajossa.rekisterinumero
            FROM ajossa))
-  ORDER BY rekisterinumero;
+   ORDER BY rekisterinumero;
 
 ALTER TABLE public.vapaana
     OWNER TO postgres;
@@ -290,15 +282,16 @@ CREATE OR REPLACE VIEW public.ajopaivakirja
  AS
  SELECT lainaus.rekisterinumero,
     auto.merkki,
+    lainaus.tarkoitus,
     lainaus.hetu,
     lainaaja.sukunimi,
     lainaaja.etunimi,
     date_trunc('minute'::text, lainaus.lainausaika) AS otto,
-    date_trunc('minute'::text, lainaus.palautus) AS palautus
+    date_trunc('minute'::text, lainaus.palautusaika) AS palautus
    FROM auto
      JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
      JOIN lainaaja ON lainaus.hetu = lainaaja.hetu
-  ORDER BY lainaus.lainausaika;
+  ORDER BY lainaus.lainausaika DESC;
 
 ALTER TABLE public.ajopaivakirja
     OWNER TO postgres;
@@ -321,11 +314,12 @@ CREATE OR REPLACE VIEW public.autoittain
  SELECT auto.rekisterinumero,
     auto.merkki,
     auto.malli,
+    lainaus.tarkoitus,
     lainaaja.hetu,
     lainaaja.sukunimi,
     lainaaja.etunimi,
     lainaus.lainausaika AS otto,
-    lainaus.palautus
+    lainaus.palautusaika AS palautus
    FROM auto
      JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
      JOIN lainaaja ON lainaus.hetu = lainaaja.hetu
