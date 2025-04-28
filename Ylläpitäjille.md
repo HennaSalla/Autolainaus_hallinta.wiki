@@ -306,6 +306,7 @@ CREATE OR REPLACE VIEW public.ajopaivakirja
  AS
  SELECT lainaus.rekisterinumero,
     auto.merkki,
+    auto.malli,
     lainaus.tarkoitus,
     lainaus.hetu,
     lainaaja.sukunimi,
@@ -342,8 +343,8 @@ CREATE OR REPLACE VIEW public.autoittain
     lainaaja.hetu,
     lainaaja.sukunimi,
     lainaaja.etunimi,
-    lainaus.lainausaika AS otto,
-    lainaus.palautusaika AS palautus
+    date_trunc('minute'::text, lainaus.lainausaika) AS otto,
+    date_trunc('minute'::text, lainaus.palautusaika) AS palautus
    FROM auto
      JOIN lainaus ON auto.rekisterinumero::text = lainaus.rekisterinumero::text
      JOIN lainaaja ON lainaus.hetu = lainaaja.hetu
