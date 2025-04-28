@@ -366,4 +366,4 @@ Tietokantapalvelimen toiminta voidaan testata syöttämällä Rasekon autot:
 * XUX-682 Volkswagen Transportter 2010 pakettiauto 8 hlö, ei lainattavissa
 * FNK-129 Ford Transit Courier 2018 pakettiauto 2 hlö
 * FPB-343 Mini Cooper 2020 henkilöauto 4 hlö, automaatti
-* OXZ-914 Volkswagen Golf 2016 henkilöauto 5 hlö, automaatti
+* OXZ-915 Volkswagen Golf 2016 henkilöauto 5 hlö, automaatti
