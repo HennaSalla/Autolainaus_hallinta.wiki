@@ -70,7 +70,7 @@ Auton tietoja voi muokatta missä kohtaa tahansa, mutta auton voi poistaa ainoas
 
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/updateVehcile.png)
 
-_Jos haluat muokata autoa tai poistaa auton tiedot kokonaan valitse ensin joku solu kyseisen auton riviltä (1). Tämä tuo esiin muokkaus ja poista nappeja. Sivun ala laitaan tulee valitun auton rekisteri numero. Jos haluat muokata valitun auton kuvaa paina ensin vihreää kamerankuvalla varustettua painiketta (2), jonka jälkeen paina `Päivitä kuva`-painiketta. Tämän jälkeen toimit samalla tavalla kun auton kuvan lisäämisen kohdalla. Jos auto pitää saada postettua lainnattavien listoilta mutta ei voida poistaa kokonaan ajopäiväkirjamerkintöjen takia paina `Ei lainattavissa`-painiketta joka muuttaa auton satuksen. Jos autolla ei ole ajopäiväkirjamerkintöjä voit auton valittuasi painaa `Poista`-painiketta joka poistaa auton pysyvästi_
+_Ajoneuvo poistetaan valitsemalla jokin solu auton riviltä (1) ja painamalla sen jälkeen `Poista`-painiketta (5). Auton lainaaminen voidaan lopettaa valisemalla auto (1) ja painamalla `Ei lainattavissa`-painiketta (4). Auton kuva voidaan päivittää valitsemalla se taulukosta (1), lataamalla uusi kuva (2) ja painamalla `Päivitä kuva`-painiketta (3)._
 
 ## Hallintakäyttöliitymän ajopäiväkirja sivu
 
@@ -82,6 +82,10 @@ _Raporttityypin valinta (1) mahdollistaa valinnan aikajärjestykseen lajitteluis
 
 ## Hallintakäyttöliittymän ylläpito sivu
 
+Sivun toimintojen avulla voidaan lisätä ja poistaa ajoneuvotyyppejä tai ajon tarkoituksia. Ajoneuvotyyppiä ei voi poistaa, jos järjestelmässä on sen tyyppinen ajoneuvo, jolla on ajopäiväkirjamerkintöjä. Sama pätee ajon tarkoituksiin.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/maintenancePage.png)
+
+_Ajoneuvo tyypin tai ajontarkoituksen voi lisätä kirjoittamalla tieedon sille varattuun kentään (1) ja painamalla `Lisää`-painiketta (2). Painike tulee näkyviin, kun kentää muokataan. Poistaminen tapahtuu valitsemalla tieto listalta (3) jolloin valittu ruutu tulee näkyviin sivun ala laitaan (4). Valinta aktivoi `Poista`-painikkeen (5)._
 
 
