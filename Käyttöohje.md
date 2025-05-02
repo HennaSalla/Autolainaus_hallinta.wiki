@@ -62,7 +62,11 @@ _Valitse auton kuva (1) ja painaa avaa-painiketta(2). Ohjelma etsii kuvia oletuk
 
 ### Auton tietojen muokkaus ja poisto
 
+Auton tietoja voi muokatta missä kohtaa tahansa, mutta auton voi poistaa ainoastaan silloin kun tietokanassa ei ole lainaustapahtumia joissa auto olisi osallisena. Tästä syystä autojen poistaminen tehdään vasta ajopäiväkirjojen arkistoinin jälkeen. Arkistointi tehdään tietokannan hallinta järjestelmän kautta ja siitä vastaa tietokannan pääkäyttäjä.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/updateVehcile.png)
+
+_Jos haluat muokata autoa tai poistaa auton tiedot kokonaan valitse ensin joku solu kyseisen auton riviltä (1). Tämä tuo esiin muokkaus ja poista nappeja. Sivun ala laitaan tulee valitun auton rekisteri numero. Jos haluat muokata valitun auton kuvaa paina ensin vihreää kamerankuvalla varustettua painiketta (2), jonka jälkeen paina `Päivitä kuva`-painiketta. Tämän jälkeen toimit samalla tavalla kun auton kuvan lisäämisen kohdalla. Jos auto pitää saada postettua lainnattavien listoilta mutta ei voida poistaa kokonaan ajopäiväkirjamerkintöjen takia paina `Ei lainattavissa`-painiketta joka muuttaa auton satuksen. Jos autolla ei ole ajopäiväkirjamerkintöjä voit auton valittuasi painaa `Poista`-painiketta joka poistaa auton pysyvästi_
 
 ## Hallintakäyttöliitymän ajopäiväkirja sivu
 
