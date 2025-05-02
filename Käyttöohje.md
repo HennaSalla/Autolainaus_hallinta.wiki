@@ -46,9 +46,15 @@ _Käyttäjä poistetaan valitsemalla jokin solu käyttäjän riviltä (1), jonka
 
 ## Hallintakäyttöliitymän autot sivu
 
+Autosta syötetään merkki- ja mallitiedot sekä henkilömäärä, mukaanlukien kuljettaja. Automaattivaihteistolla varustetuissa autoissa rastittetava ko. vaihtoehto. Lisätietona merkitään auton vastuuhenkilön nimi. Sen ei tarvitse olla tietokanassa, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevassa taulukossa näkyvät aiemmin syötettyjen ajoneuvojen tiedot.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/addNewVehicle.png)
 
+_Ajoneuvon perustiedot (1), kuvan lisäyspainike (2), ajoneuvon kuva (3) ja tallenuspainike (4)_
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/openPicture.png)
+
+### Auton tietojen muokkaus ja poisto
 
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/updateVehcile.png)
 
