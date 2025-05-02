@@ -18,26 +18,32 @@ _Tietokantapalvelimen oletusasetukset_
 
 Kysy käytettävää salasanaa tietokantapalvelimen pääkäyttäjältä. Salasana tallenetaan tietokoneelle salakirjoitettuna ja se syötetään, kun järjestelmä otetaan käytöön tai jos salasana halutaan tietoturvasysistä muuttaa.
 
-## Hallintakäyttöliitymän asetukset
-
-
 
 ## Hallintakäyttäliitymän lainaajat sivu
 
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/addNewLender.png)
+
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/lenderError.png)
 
 
 ### Lainaajan poisto
 
-
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/removeLender.png)
 
 ## Hallintakäyttöliitymän autot sivu
 
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/addNewVehicle.png)
 
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/openPicture.png)
 
-### Auton poisto
-
-
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/updateVehcile.png)
 
 ## Hallintakäyttöliitymän ajopäiväkirja sivu
+
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/reportsPage.png)
+
+## Hallintakäyttöliittymän ylläpito sivu
+
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/maintenancePage.png)
 
 
