@@ -38,7 +38,11 @@ _Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokannassa. Virhe
 
 ### Lainaajan poisto
 
+Lainaajan voi poistaa ainoastaan silloin kun tietokanassa ei ole lainaustapahtumia joissa lainaaja olisi osallisena. Tästä syystä käyttäjien poistaminen tehdään vasta ajopäiväkirjojen arkistoinin jälkeen. Arkistointi tehdään tietokannan hallinta järjestelmän kautta ja siitä vastaa tietokannan pääkäyttäjä.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/removeLender.png)
+
+_Käyttäjä poistetaan valitsemalla jokin solu käyttäjän riviltä (1), jonka jälkeen sivun ala parkkiin tulee näkyviin valitun lainaajan henkilötunnus (2). Kun olet varmistanut sicun ala laidasta että valittuna on oikea käyttäjä voit painaa `Poista`-painiketta (3) poistaaksesi lainaajan._
 
 ## Hallintakäyttöliitymän autot sivu
 
@@ -50,7 +54,7 @@ _Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokannassa. Virhe
 
 ## Hallintakäyttöliitymän ajopäiväkirja sivu
 
-![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/reportsPage.png)
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/raportsPage.png)
 
 ## Hallintakäyttöliittymän ylläpito sivu
 
