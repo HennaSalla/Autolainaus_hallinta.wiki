@@ -52,7 +52,13 @@ Autosta syötetään merkki- ja mallitiedot sekä henkilömäärä, mukaanlukien
 
 _Ajoneuvon perustiedot (1), kuvan lisäyspainike (2), ajoneuvon kuva (3) ja tallenuspainike (4)_
 
+### Auton kuva
+
+Auton lisääminen yhteydessä lisätään auton kuva. Sovelluksessa voidaan käyttää `jpg`- ja `png`-kuvia. Sovellus etsii kuvia oletuksena käyttäjän `Kuvat`-kansiosta.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/openPicture.png)
+
+_Valitse auton kuva (1) ja painaa avaa-painiketta(2). Ohjelma etsii kuvia oletuksena käyttäjän Kuvat-kansiosta._
 
 ### Auton tietojen muokkaus ja poisto
 
