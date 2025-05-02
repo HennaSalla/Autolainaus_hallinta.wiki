@@ -23,6 +23,8 @@ Kysy käytettävää salasanaa tietokantapalvelimen pääkäyttäjältä. Salasa
 
 ## Hallintakäyttäliitymän lainaajat sivu
 
+### Lisää lainaaja
+
 Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kwnttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallennettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti.
 
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/addNewLender.png)
@@ -45,6 +47,8 @@ Lainaajan voi poistaa ainoastaan silloin kun tietokanassa ei ole lainaustapahtum
 _Käyttäjä poistetaan valitsemalla jokin solu käyttäjän riviltä (1), jonka jälkeen sivun ala parkkiin tulee näkyviin valitun lainaajan henkilötunnus (2). Kun olet varmistanut sicun ala laidasta että valittuna on oikea käyttäjä voit painaa `Poista`-painiketta (3) poistaaksesi lainaajan._
 
 ## Hallintakäyttöliitymän autot sivu
+
+### Lisää auto
 
 Autosta syötetään merkki- ja mallitiedot sekä henkilömäärä, mukaanlukien kuljettaja. Automaattivaihteistolla varustetuissa autoissa rastittetava ko. vaihtoehto. Lisätietona merkitään auton vastuuhenkilön nimi. Sen ei tarvitse olla tietokanassa, vaan kyseessä on vapaamuotoinen tieto. Ruudun alareunassa olevassa taulukossa näkyvät aiemmin syötettyjen ajoneuvojen tiedot.
 
