@@ -66,7 +66,11 @@ _Valitse auton kuva (1) ja painaa avaa-painiketta(2). Ohjelma etsii kuvia oletuk
 
 ## Hallintakäyttöliitymän ajopäiväkirja sivu
 
+Raporttit ovat suodatettavia näkymiä ajopäiväkirjaan. Tietokantaan tallettuvat autojen lainaus- ja palautusajat sekä kenellä auto on ollut käytössä ja mistä syystä. Raporttisivu näyttää seuraavalta:
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/raportsPage.png)
+
+_Raporttityypin valinta (1) mahdollistaa valinnan aikajärjestykseen lajitteluista ajotiedoista (`ajopaivakirja`) tai autoittain lajitellusta jaopäiväkirjasta (`autoittain`). Raportteja voi tarkistella tietystä päivämäärästä alkaen (2) ja haluttuun päivämäärään asti (3). Oletuksena rajaus on vuoden alusta kuluvaan päivään. Tarvittaessa tulokset voidaan rajata tiettyyn henkilöön henkilötunnuksen perusteella (4), tiettyyn autoon rekisterinumeron perusteella (5) tai ajon tarkoituksen perusteella (6). Kaikkia rajoituksia voi myös käyttää samanaikaisesti. Yhdessä aikarajausten kanssa voidaan selvittää esim. tietyn auton käyttöä haluttuna päivänä. Tiedot tulevat näkyviin `Hae`-painikkeen painamisen jälkeen (7).
 
 ## Hallintakäyttöliittymän ylläpito sivu
 
