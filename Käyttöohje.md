@@ -4,6 +4,8 @@ Hallintakäyttöliittymästä syötetään autoa lainaavien opiskelijoiden ja he
 
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/uiOwnerAll.png)
 
+_Sovelluksen ikunassa näkyy valikko-rivi (1), sivut eri toiminpiteille (2) ja yksityiskohtaiset tiedot (3)_
+
 ## Sovelluksen käyttöön otto
 
 Ennen sovelluksen käyttöönottoa tarvitaan tiedot tietokantapalvelimen asetuksista. Ne saa sovelluksen ylläpitäjältä. Asetukset löytyvät `Asetukset`-valikosta
@@ -21,9 +23,17 @@ Kysy käytettävää salasanaa tietokantapalvelimen pääkäyttäjältä. Salasa
 
 ## Hallintakäyttäliitymän lainaajat sivu
 
+Kirjoita käyttäjän henkilötunnus, nimitiedot ja ajokorttitiedot niille varattuihin kwnttiin ja paina `Tallenna`-painiketta. Taulukossa näkyvät aiemmin tallennettujen henkilöiden tiedot. Samaa henkilöä ei voi rekisteröidä kahdesti.
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/addNewLender.png)
 
+_Tietokenttä (1), kentän tyhjennyspainike (2) ja tallennuspainike(3)_
+
+Jos henkilön tiedot ovat jo olemassa, ohjelma antaa virheilmoituksen:
+
 ![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/lenderError.png)
+
+_Virheilmoitus, joka kertoo, että lainaajan tiedot ovat jo tietokannassa. Virheilmoitus kuitataan painamalla `OK`-painiketta (1). Jos haluaa teknisen selityksen virheen syystä, se saadaan painikkeella (2), jonka nimi on `Show Details...`. Se näyttää ruudun jossa on tietokantapalvelimen antama englannin kielinen virheilmoitus. Sen saa piiloon painamalla painiketta `Hide Details` (2)._
 
 
 ### Lainaajan poisto
