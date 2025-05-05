@@ -115,7 +115,7 @@ icacls "C:\Program Files\AutolainausHallinta\currentCar.png" /grant "STARASOFT\D
 
 Komentojonoa voi kutsua myös asennusohjelman pääteeksi lisäämällä nsi.skriptiin
 
-```nsis
+```NSIS
 !include PostExec.nsh
 ...
 ${PostExec1} giveUserRights.bat
