@@ -104,3 +104,11 @@ Sovellus ei kuitenkaan aina osaa hakea tiedostoja `_interinal`-kansiosta. Autola
 Sovelluksen asentaminen tapahtuu **NSIS**-ohjelman avulla. Repositoriossa on `template.nsi`-skripti, joka sisältää tarvittavat tiedot varsinaisen asennus skriptien rakentamiseen. Varsinaisen asennus skriptin nimi on `administrative.nsi`.
 
 Asennuus skripti käänetään asennusohjelmaksi joko **NSIS**-ohjelmassa valitsemalla **Compile NSI scripts**. Sovellukselle voi myös tehdä yksinketaisen asennuspaketin kopioimalla repositorion `dist\administrative`-hakemiston sisällön ja tekemällä siitä **zip**-pakatun tiedoston ja käytämällä NSIS-ohjelman toimintoa `installer based on .ZIP file`.
+
+## Asennuksen jälkeen suoritettavat käyttöoikeudet
+Jos sovellus asennetaan `Program Files`-hakemistoon käyttäjällä ei ole oikeutta muokata tiedostoja. Hän tarvitsee kuitenkin oikeuden asetusten muuttamiseen `settings.json`-tiedostoon ja ajoneuvon kuvan päivittämiseen `currentCar.png`-tiedostoon. Oikeudet voidaan antaa joko käsin tai seuraavan komentojonon avulla:
+
+```bat
+icacls "C:\Program Files\AutolainausHallinta\settings.json" /grant "STARASOFT\Domain User":(m,wdac) 
+icacls "C:\Program Files\AutolainausHallinta\currentCar.png" /grant "STARASOFT\Domain User":(m,wdac) 
+```
