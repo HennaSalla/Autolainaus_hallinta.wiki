@@ -359,7 +359,7 @@ GRANT SELECT ON TABLE public.autoittain TO autolainaus;
 GRANT ALL ON TABLE public.autoittain TO postgres;
 ```
 
-# Testiaineistot
+## Testiaineistot
 
 Tietokantapalvelimen toiminta voidaan testata syöttämällä Rasekon autot:
 
@@ -367,3 +367,11 @@ Tietokantapalvelimen toiminta voidaan testata syöttämällä Rasekon autot:
 * FNK-129 Ford Transit Courier 2018 pakettiauto 2 hlö
 * FPB-343 Mini Cooper 2020 henkilöauto 4 hlö, automaatti
 * OXZ-915 Volkswagen Golf 2016 henkilöauto 5 hlö, automaatti
+
+# Toimenpiteet käyttöliittymän asennuksen jälkeen
+
+Kun sovellus on asenettu joko asennusohjelman avulla tai pakatusta tiedostosta, käyttäjälle on annettava oikeudet muokkausoikeudet asetustiedostoon `settings.json` ja auton kuvaan `currentCar.png`. Jos asennus tehdää `Program Files`-hakemistoon käyttöoikeusmuutos tarvitaan. Jos asennus tehdään käyttäjän profiiliin kuuluvaan hakemistoon oikeuspäivitystä ei tarvita. 
+
+![image](https://github.com/HennaSalla/Autolainaus_hallinta/blob/main/docs/pictures/userRights.png)
+
+_Esimerkissä toimialueen käyttäjille on annettu `modify`-oikeudet `settings.json`-tiedostoon._
